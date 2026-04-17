@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тарихи-Рашиди</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --gold:      #c9a84c;
+      --gold-dim:  #8a6b2e;
+      --gold-pale: #f0d98c;
+      --ink:       #0d0b08;
+      --parch:     #1a160e;
+      --parch-mid: #231e14;
+      --parch-lt:  #2e2718;
+      --text:      #e8d9b8;
+      --text-dim:  #a0906e;
+      --red-acc:   #8b2020;
+      --border:    rgba(201,168,76,0.35);
+      --radius:    6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--ink);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 60px 24px 40px;
+      background: linear-gradient(180deg, #0a0804 0%, var(--parch) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornament {
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 12px;
+      opacity: 0.7;
+      display: block;
+      margin-bottom: 12px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .site-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      animation: fadeUp 1s 0.15s ease both;
+    }
+
+    .site-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-top: 10px;
+      letter-spacing: 0.08em;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    /* Decorative geometric lines */
+    .geo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px auto 0;
+      width: fit-content;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .geo-line span {
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      width: 80px;
+    }
+    .geo-line span:last-child { transform: scaleX(-1); }
+    .geo-line i {
+      font-style: normal;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* ===== NAV TABS ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,11,8,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 0 16px;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      overflow-x: auto;
+      gap: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .nav-list::-webkit-scrollbar { display: none; }
+
+    .nav-list li {
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s, border-color 0.25s;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-btn .nav-num {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      font-size: 0.65rem;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .nav-btn:hover { color: var(--gold-pale); }
+
+    .nav-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .nav-btn.active .nav-num {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      position: relative; z-index: 1;
+    }
+
+    /* ===== SECTION PANEL ===== */
+    .section-panel {
+      display: none;
+      animation: panelIn 0.45s ease both;
+    }
+    .section-panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section header */
+    .panel-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-icon {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 12px rgba(201,168,76,0.4));
+    }
+
+    .panel-title-wrap {}
+    .panel-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+    }
+    .panel-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--gold-pale);
+      line-height: 1.2;
+    }
+
+    /* ===== CARD GRID ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--parch-mid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-pale);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 3px;
+      margin-bottom: 14px;
+      background: var(--parch-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .card-media-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--parch-lt);
+      border: 1px dashed var(--border);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+    .card-media-placeholder span { font-size: 1.8rem; opacity: 0.4; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .card-date {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .card-arrow {
+      color: var(--gold);
+      font-size: 0.85rem;
+      transition: transform 0.2s;
+    }
+    .card:hover .card-arrow { transform: translateX(4px); }
+
+    /* ===== ADD CARD BUTTON ===== */
+    .add-card {
+      background: transparent;
+      border: 1px dashed var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 160px;
+      color: var(--text-dim);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    .add-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.04);
+      color: var(--gold-pale);
+    }
+    .add-card-icon { font-size: 2rem; opacity: 0.5; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(5,4,2,0.88);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      background: var(--parch-mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dim) transparent;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none;
+      color: var(--text-dim); font-size: 1.4rem;
+      cursor: pointer; transition: color 0.2s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--gold); }
+
+    .modal h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-pale);
+      margin-bottom: 24px;
+      padding-right: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--parch-lt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold-dim);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--parch-mid); }
+
+    .modal-actions {
+      display: flex; gap: 12px; margin-top: 24px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+    }
+    .btn-primary:hover { background: var(--gold-pale); }
+    .btn-ghost {
+      background: none;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold-dim); color: var(--gold-pale); }
+
+    /* ===== CARD DETAIL VIEW ===== */
+    .detail-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(5,4,2,0.95);
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .detail-overlay.open { opacity: 1; visibility: visible; }
+
+    .detail-inner {
+      max-width: 760px;
+      margin: 40px auto;
+      background: var(--parch-mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px;
+    }
+
+    .detail-back {
+      background: none; border: none;
+      color: var(--gold-dim); cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 28px;
+      transition: color 0.2s;
+    }
+    .detail-back:hover { color: var(--gold); }
+
+    .detail-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 10px;
+    }
+
+    .detail-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: var(--gold-pale);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .detail-date {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .detail-divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-dim), transparent);
+      margin-bottom: 28px;
+    }
+
+    .detail-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .detail-media {
+      margin: 28px 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .detail-media img {
+      width: 100%; display: block;
+    }
+    .detail-media iframe {
+      width: 100%; aspect-ratio: 16/9; border: none; display: block;
+    }
+
+    .detail-actions {
+      display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap;
+    }
+
+    /* ===== VIDEO CARD ===== */
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .video-play-btn {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.5);
+    }
+    .video-play-btn::after {
+      content: '▶';
+      font-size: 2rem;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(201,168,76,0.6));
+    }
+
+    /* ===== INTRO TEXT ===== */
+    .section-intro {
+      font-size: 1rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 32px;
+      max-width: 680px;
+      line-height: 1.7;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+      font-style: italic;
+      font-size: 1rem;
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .nav-btn { padding: 14px 12px; font-size: 0.62rem; }
+      .detail-inner { padding: 28px 20px; }
+      .modal { padding: 24px 20px; }
+      .panel-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+
+    /* Delete button on card hover */
+    .card-del {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(139,32,32,0.8);
+      border: none; border-radius: 3px;
+      color: #fff; font-size: 0.7rem;
+      padding: 2px 7px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card:hover .card-del { opacity: 1; }
+    .card-del:hover { background: var(--red-acc); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="ornament">✦ ✦ ✦</span>
+  <h1 class="site-title">Тарихи-Рашиди</h1>
+  <p class="site-subtitle">Тарихтың жарығы — болашақтың жолы</p>
+  <div class="geo-line">
+    <span></span>
+    <i>◆</i>
+    <span></span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-list" id="navList">
+    <li>
+      <button class="nav-btn active" data-section="0">
+        <span class="nav-num">I</span> Қазақстан тарихы
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" data-section="1">
+        <span class="nav-num">II</span> Дүниежүзілік тарих
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" data-section="2">
+        <span class="nav-num">III</span> Тұлғалар
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" data-section="3">
+        <span class="nav-num">IV</span> Маңызды даталар
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" data-section="4">
+        <span class="nav-num">V</span> Тарихи шайқастар
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SECTION 0: Қазақстан тарихы -->
+  <div class="section-panel active" id="section-0">
+    <div class="panel-header">
+      <div class="panel-icon">🏔️</div>
+      <div class="panel-title-wrap">
+        <div class="panel-num">Раздел I</div>
+        <h2 class="panel-title">Қазақстан тарихы</h2>
+      </div>
+    </div>
+    <p class="section-intro">
+      Ұлы даланың тарихы — халқымыздың рухының айнасы. Бұл бөлімде Қазақстанның тарихи оқиғалары, мемлекет қалыптасуы және өркениет жолы туралы материалдар орналастырылады.
+    </p>
+    <div class="card-grid" id="grid-0"></div>
+    <button class="add-card" onclick="openAddModal(0)">
+      <span class="add-card-icon">＋</span>
+      Жаңа мазмұн қосу
+    </button>
+  </div>
+
+  <!-- SECTION 1: Дүниежүзілік тарих -->
+  <div class="section-panel" id="section-1">
+    <div class="panel-header">
+      <div class="panel-icon">🌍</div>
+      <div class="panel-title-wrap">
+        <div class="panel-num">Раздел II</div>
+        <h2 class="panel-title">Дүниежүзілік тарих</h2>
+      </div>
+    </div>
+    <p class="section-intro">
+      Адамзат тарихының асыл беттері. Ежелгі өркениеттерден бүгінгі заманға дейінгі дүниежүзілік тарихи оқиғалар, соғыстар, революциялар және ұлы жаңалықтар.
+    </p>
+    <div class="card-grid" id="grid-1"></div>
+    <button class="add-card" onclick="openAddModal(1)">
+      <span class="add-card-icon">＋</span>
+      Жаңа мазмұн қосу
+    </button>
+  </div>
+
+  <!-- SECTION 2: Тұлғалар -->
+  <div class="section-panel" id="section-2">
+    <div class="panel-header">
+      <div class="panel-icon">👤</div>
+      <div class="panel-title-wrap">
+        <div class="panel-num">Раздел III</div>
+        <h2 class="panel-title">Тұлғалар</h2>
+      </div>
+    </div>
+    <p class="section-intro">
+      Тарихты жасаған тұлғалар — ханлар мен батырлар, ойшылдар мен ғалымдар, саясаткерлер мен өнер иелері. Олардың өмірі мен ерліктері туралы биографиялық материалдар.
+    </p>
+    <div class="card-grid" id="grid-2"></div>
+    <button class="add-card" onclick="openAddModal(2)">
+      <span class="add-card-icon">＋</span>
+      Жаңа мазмұн қосу
+    </button>
+  </div>
+
+  <!-- SECTION 3: Маңызды даталар -->
+  <div class="section-panel" id="section-3">
+    <div class="panel-header">
+      <div class="panel-icon">📅</div>
+      <div class="panel-title-wrap">
+        <div class="panel-num">Раздел IV</div>
+        <h2 class="panel-title">Маңызды даталар</h2>
+      </div>
+    </div>
+    <p class="section-intro">
+      Тарихтың бетбұрыс кезеңдері мен маңызды хронологиялық мерекелер. Ұмытуға болмайтын күндер мен оқиғалар.
+    </p>
+    <div class="card-grid" id="grid-3"></div>
+    <button class="add-card" onclick="openAddModal(3)">
+      <span class="add-card-icon">＋</span>
+      Жаңа мазмұн қосу
+    </button>
+  </div>
+
+  <!-- SECTION 4: Тарихи шайқастар -->
+  <div class="section-panel" id="section-4">
+    <div class="panel-header">
+      <div class="panel-icon">⚔️</div>
+      <div class="panel-title-wrap">
+        <div class="panel-num">Раздел V</div>
+        <h2 class="panel-title">Тарихи шайқастар</h2>
+      </div>
+    </div>
+    <p class="section-intro">
+      Тарихтың барысын өзгерткен ұлы шайқастар. Қазақ даласының қорғанысынан бүкіл дүниені шарпыған соғыстарға дейінгі ерлік беттері.
+    </p>
+    <div class="card-grid" id="grid-4"></div>
+    <button class="add-card" onclick="openAddModal(4)">
+      <span class="add-card-icon">＋</span>
+      Жаңа мазмұн қосу
+    </button>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © Тарихи-Рашиди · Тарихтың жарығы — болашақтың жолы ◆ Барлық құқықтар қорғалған
+</footer>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h2 id="modalTitle">Жаңа мазмұн қосу</h2>
+
+    <div class="form-group">
+      <label>Атауы / Тақырыбы *</label>
+      <input type="text" id="fTitle" placeholder="Материалдың атауын енгізіңіз..."/>
+    </div>
+    <div class="form-group">
+      <label>Мазмұн түрі</label>
+      <select id="fType">
+        <option value="text">📄 Мәтін</option>
+        <option value="photo">🖼️ Фото + Мәтін</option>
+        <option value="video">🎥 Бейне</option>
+      </select>
+    </div>
+    <div class="form-group" id="fImageGroup">
+      <label>Фото URL (қосымша)</label>
+      <input type="url" id="fImage" placeholder="https://example.com/image.jpg"/>
+    </div>
+    <div class="form-group" id="fVideoGroup" style="display:none">
+      <label>YouTube / Видео URL</label>
+      <input type="url" id="fVideo" placeholder="https://www.youtube.com/watch?v=..."/>
+    </div>
+    <div class="form-group">
+      <label>Тег / Санат</label>
+      <input type="text" id="fTag" placeholder="мысалы: Алтын Орда, XVI ғасыр..."/>
+    </div>
+    <div class="form-group">
+      <label>Күні / Кезеңі</label>
+      <input type="text" id="fDate" placeholder="мысалы: 1465 ж., немесе XVI ғасыр"/>
+    </div>
+    <div class="form-group">
+      <label>Мәтін / Сипаттама</label>
+      <textarea id="fBody" placeholder="Мазмұн мәтінін осында жазыңыз..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Болдырмау</button>
+      <button class="btn btn-primary" onclick="saveCard()">Сақтау</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-inner">
+    <button class="detail-back" onclick="closeDetail()">← Артқа</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script>
+  // ===== STATE =====
+  const STORAGE_KEY = 'tarihi_rashidi_data';
+
+  // Pre-filled demo cards
+  const defaultData = [
+    {
+      id: Date.now() + 1,
+      section: 0,
+      type: 'text',
+      title: 'Қазақ хандығының құрылуы',
+      tag: 'Мемлекет тарихы',
+      date: '1465 жыл',
+      body: 'Қазақ хандығы 1465 жылы Жәнібек пен Керей хандардың бастауымен құрылды. Ол Қазақстанның тарихтағы алғашқы тәуелсіз мемлекеттік бірлестігі болды.',
+      image: '',
+      video: ''
+    },
+    {
+      id: Date.now() + 2,
+      section: 1,
+      type: 'text',
+      title: 'Ежелгі Рим империясының құлауы',
+      tag: 'Антикалық тарих',
+      date: '476 жыл',
+      body: 'Батыс Рим империясы 476 жылы Одоакр германдық жетекшісінің Ромул Августулды тақтан алып тастауымен ресми түрде жойылды.',
+      image: '',
+      video: ''
+    },
+    {
+      id: Date.now() + 3,
+      section: 2,
+      type: 'text',
+      title: 'Абылай хан',
+      tag: 'Хандар',
+      date: '1711–1781',
+      body: 'Абылай хан — Қазақ хандығының ең атақты билеушілерінің бірі. Ол үш жүздің басын біріктіріп, қазақ елін Жоңғар шапқыншылығынан қорғады.',
+      image: '',
+      video: ''
+    },
+    {
+      id: Date.now() + 4,
+      section: 3,
+      type: 'text',
+      title: 'Қазақстан тәуелсіздігі',
+      tag: 'Маңызды оқиға',
+      date: '16 желтоқсан 1991 жыл',
+      body: 'Қазақстан Республикасы 1991 жылы 16 желтоқсанда тәуелсіздік жариялады. Бұл күн ұлттық мереке ретінде аталып өтіледі.',
+      image: '',
+      video: ''
+    },
+    {
+      id: Date.now() + 5,
+      section: 4,
+      type: 'text',
+      title: 'Аңырақай шайқасы',
+      tag: 'Қазақ-жоңғар соғысы',
+      date: '1730 жыл',
+      body: 'Аңырақай шайқасы — қазақ тарихындағы ең маңызды жеңістердің бірі. Бұл шайқаста біріккен қазақ жасақтары жоңғарларды жеңіп, жерін қорғап қалды.',
+      image: '',
+      video: ''
+    }
+  ];
+
+  let state = { cards: [] };
+  let currentSection = 0;
+  let editingId = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      state = raw ? JSON.parse(raw) : { cards: [...defaultData] };
+      if (!state.cards) state = { cards: [...defaultData] };
+    } catch(e) {
+      state = { cards: [...defaultData] };
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // ===== NAV =====
+  document.getElementById('navList').addEventListener('click', e => {
+    const btn = e.target.closest('.nav-btn');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.section);
+    switchSection(idx);
+  });
+
+  function switchSection(idx) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.section) === idx));
+    document.querySelectorAll('.section-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    currentSection = idx;
+  }
+
+  // ===== RENDER GRID =====
+  function renderGrid(sectionIdx) {
+    const grid = document.getElementById('grid-' + sectionIdx);
+    const cards = state.cards.filter(c => c.section === sectionIdx);
+    grid.innerHTML = '';
+
+    if (cards.length === 0) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📜</div>Мазмұн әлі қосылмаған</div>`;
+      return;
+    }
+
+    cards.forEach(card => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.dataset.id = card.id;
+
+      let mediaHtml = '';
+      if (card.type === 'photo' && card.image) {
+        mediaHtml = `<div class="card-media"><img src="${escHtml(card.image)}" alt="${escHtml(card.title)}" onerror="this.parentElement.innerHTML='🖼️ Фото жүктелмеді'"/></div>`;
+      } else if (card.type === 'video') {
+        mediaHtml = `<div class="video-thumb"><div class="video-play-btn"></div></div>`;
+      }
+
+      el.innerHTML = `
+        <button class="card-del" onclick="deleteCard(event,${card.id})">✕</button>
+        ${mediaHtml}
+        <div class="card-tag">${escHtml(card.tag || '—')}</div>
+        <div class="card-title">${escHtml(card.title)}</div>
+        <div class="card-body">${escHtml(truncate(card.body, 120))}</div>
+        <div class="card-footer">
+          <span class="card-date">${escHtml(card.date || '')}</span>
+          <span class="card-arrow">→</span>
+        </div>
+      `;
+      el.addEventListener('click', e => {
+        if (e.target.classList.contains('card-del')) return;
+        openDetail(card.id);
+      });
+      grid.appendChild(el);
+    });
+  }
+
+  function renderAll() {
+    for (let i = 0; i < 5; i++) renderGrid(i);
+  }
+
+  // ===== ADD MODAL =====
+  function openAddModal(sectionIdx, cardId = null) {
+    currentSection = sectionIdx;
+    editingId = cardId;
+
+    document.getElementById('modalTitle').textContent = cardId ? 'Мазмұнды өңдеу' : 'Жаңа мазмұн қосу';
+
+    if (cardId) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (card) {
+        document.getElementById('fTitle').value = card.title;
+        document.getElementById('fType').value = card.type;
+        document.getElementById('fImage').value = card.image || '';
+        document.getElementById('fVideo').value = card.video || '';
+        document.getElementById('fTag').value = card.tag || '';
+        document.getElementById('fDate').value = card.date || '';
+        document.getElementById('fBody').value = card.body || '';
+        toggleMediaFields(card.type);
+      }
+    } else {
+      document.getElementById('fTitle').value = '';
+      document.getElementById('fType').value = 'text';
+      document.getElementById('fImage').value = '';
+      document.getElementById('fVideo').value = '';
+      document.getElementById('fTag').value = '';
+      document.getElementById('fDate').value = '';
+      document.getElementById('fBody').value = '';
+      toggleMediaFields('text');
+    }
+
+    document.getElementById('addModal').classList.add('open');
+  }
+
+  document.getElementById('fType').addEventListener('change', e => {
+    toggleMediaFields(e.target.value);
+  });
+
+  function toggleMediaFields(type) {
+    document.getElementById('fImageGroup').style.display = (type === 'photo') ? '' : 'none';
+    document.getElementById('fVideoGroup').style.display = (type === 'video') ? '' : 'none';
+  }
+
+  function closeModal() {
+    document.getElementById('addModal').classList.remove('open');
+    editingId = null;
+  }
+
+  function saveCard() {
+    const title = document.getElementById('fTitle').value.trim();
+    if (!title) { alert('Тақырыпты толтырыңыз!'); return; }
+
+    const card = {
+      id: editingId || (Date.now() + Math.random()),
+      section: currentSection,
+      type: document.getElementById('fType').value,
+      title,
+      tag: document.getElementById('fTag').value.trim(),
+      date: document.getElementById('fDate').value.trim(),
+      body: document.getElementById('fBody').value.trim(),
+      image: document.getElementById('fImage').value.trim(),
+      video: document.getElementById('fVideo').value.trim()
+    };
+
+    if (editingId) {
+      const idx = state.cards.findIndex(c => c.id === editingId);
+      if (idx !== -1) state.cards[idx] = card;
+    } else {
+      state.cards.push(card);
+    }
+
+    saveState();
+    renderGrid(currentSection);
+    closeModal();
+  }
+
+  function deleteCard(e, id) {
+    e.stopPropagation();
+    if (!confirm('Бұл материалды жойғыңыз келе ме?')) return;
+    state.cards = state.cards.filter(c => c.id !== id);
+    saveState();
+    renderAll();
+  }
+
+  // ===== DETAIL VIEW =====
+  function openDetail(id) {
+    const card = state.cards.find(c => c.id === id);
+    if (!card) return;
+
+    let mediaHtml = '';
+    if (card.type === 'photo' && card.image) {
+      mediaHtml = `<div class="detail-media"><img src="${escHtml(card.image)}" alt="${escHtml(card.title)}"/></div>`;
+    } else if (card.type === 'video' && card.video) {
+      const embedUrl = getYoutubeEmbed(card.video) || card.video;
+      mediaHtml = `<div class="detail-media"><iframe src="${escHtml(embedUrl)}" allowfullscreen></iframe></div>`;
+    }
+
+    document.getElementById('detailContent').innerHTML = `
+      <div class="detail-tag">${escHtml(card.tag || '')}</div>
+      <h1 class="detail-title">${escHtml(card.title)}</h1>
+      ${card.date ? `<div class="detail-date">📅 ${escHtml(card.date)}</div>` : ''}
+      <div class="detail-divider"></div>
+      ${mediaHtml}
+      <div class="detail-body">${escHtml(card.body || '').replace(/\n/g, '<br>')}</div>
+      <div class="detail-actions">
+        <button class="btn btn-ghost" onclick="openAddModal(${card.section}, ${card.id}); closeDetail();">✎ Өңдеу</button>
+        <button class="btn btn-ghost" onclick="deleteCard(event, ${card.id}); closeDetail();">✕ Жою</button>
+      </div>
+    `;
+
+    document.getElementById('detailOverlay').classList.add('open');
+  }
+
+  function closeDetail() {
+    document.getElementById('detailOverlay').classList.remove('open');
+  }
+
+  // ===== UTILS =====
+  function escHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function truncate(str, max) {
+    if (!str) return '';
+    return str.length > max ? str.slice(0, max) + '…' : str;
+  }
+
+  function getYoutubeEmbed(url) {
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (match) return `https://www.youtube.com/embed/${match[1]}`;
+    return null;
+  }
+
+  // Close modals on overlay click
+  document.getElementById('addModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('addModal')) closeModal();
+  });
+
+  // ===== INIT =====
+  loadState();
+  renderAll();
+</script>
+</body>
+</html>
